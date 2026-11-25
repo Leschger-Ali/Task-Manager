@@ -11,36 +11,89 @@
 
 <body>
     <div class="app">
-        <div class="topbar">
-            <div class="title">
-                <h1>Task Manager using IndexedDB</h1>
-                <div class="muted">
-                    Sleek one-page workspace with safe local storage.
+        <header class="app-header">
+            <div class="top-bar">
+                <div class="title">
+                    <h1>Task Manager using IndexedDB</h1>
+                    <div class="faded">
+                        Sleek one-page workspace with safe local storage.
+                    </div>
+                </div>
+                <div class="row">
+                    <span class="pill" id="stats">Total: <span id="txtTotalCount">3</span> • Pending: <span id="txtPendindCount">2</span> • Done: <span id="txtDoneCount"></span>1</span>
+                    <button class="grey-button" id="btnSeed">Seed</button>
+                    <button class="grey-button" id="btnClearAll">Clear All</button>
                 </div>
             </div>
-            <div class="row">
-                <span class="pill" id="stats">Total: 3 • Pending: 2 • Done: 1</span>
-                <button class="grey-button" id="btnSeed">Seed</button>
-                <button class="grey-button" id="btnClearAll">Clear All</button>
-            </div>
-
-
-            <div class="row" >
+            <div class="under-top-bar">
                 <!-- ✅ Filters -->
                 <div class="row filters" id="filters">
-                    <button class="grey active" data-filter="all">All</button>
-                    <button class="grey" data-filter="pending">Pending</button>
-                    <button class="grey" data-filter="done">Done</button>
+                    <button id="btnAll" class="grey-button active" data-filter="all">All</button>
+                    <button id="btnPending" class="grey-button" data-filter="pending">Pending</button>
+                    <button id="btnDone" class="grey-button" data-filter="done">Done</button>
                 </div>
 
                 <!-- ✅ Search -->
-                <div class="row" style="min-width: 280px">
-                    <input id="search" placeholder="Search title/description…">
+                <div class="search-container">
+                    <input class="search" id="search" placeholder="Search title/description…">
                 </div>
             </div>
-        </div>
+        </header>
+
+        <main class="main">
+            <section class="task-form">
+                <header class="task-form-header">
+                    <h2>Add New Task</h2>
+                    <p class="faded">Pending tasks are <span class="color yellow">Yellow</span>. Mark done to turn <span
+                            class="color green">Green</span>.</p>
+                </header>
+
+                <div class="task-inputs">
+                    <div class="field">
+                        <label for="taskTitle">Title (required) <span class="hidden-error">* Title must be at least 3 characters</span></label>
+                        <input id="taskTitle" type="text" placeholder="Task title... " required>
+                    </div>
+
+                    <div class="field">
+                        <label for="taskDescription">Description (optional, max 300)</label>
+                        <textarea id="taskDescription" placeholder="Task description..."></textarea>
+                    </div>
+                </div>
+
+                <footer class="add-buttons">
+                    <button id="btnAddTask" class="add-blue">Add Task</button>
+                    <button id="btnReset" class="grey-button">Reset</button>
+                </footer>
+
+            </section>
 
 
+
+            <section class="tasks-card">
+                <div><span class="tasks-count">Tasks</span> <span id="txtTasksByStatus">0</span> shown</div>
+                <div class="empty-task">
+                    <p class="faded">No tasks match your filter/search.</p>
+                </div>
+                <div class="task">
+                    <div class="task-info">
+                        <h2>Prepare quiz questions</h2>
+                        <p class="faded">Mix MCQ and true/false for DOM lessons.</p>
+                        <div class="pill-container">
+                            <span class="pill"># <span id="txtTaskNumber">1</span></span>
+                            <span class="pill" id="txtTaskStatus">Pending</span>
+                            <span class="pill" id="txtTaskCreation;">Created: 25.11.2026, 13:31:10</span>
+                        </div>
+                    </div>
+                    <!-- Mark Pending ↩️ -->
+                    <div class="task-buttons">
+                        <button class="grey-button" id="btnStatus">Mark Done ✅</button>
+                        <button id="btnDelete">Delete 🗑️</button>
+                    </div>
+                </div>
+
+                
+            </section>
+        </main>
 
     </div>
 </body>
