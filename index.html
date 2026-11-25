@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <div class="app">
+        <div class="topbar">
+            <div class="title">
+                <h1>Task Manager using IndexedDB</h1>
+                <div class="muted">
+                    Sleek one-page workspace with safe local storage.
+                </div>
+            </div>
+            <div class="row">
+                <span class="pill" id="stats">Total: 3 • Pending: 2 • Done: 1</span>
+                <button class="grey-button" id="btnSeed">Seed</button>
+                <button class="grey-button" id="btnClearAll">Clear All</button>
+            </div>
+
+
+            <div class="row" >
+                <!-- ✅ Filters -->
+                <div class="row filters" id="filters">
+                    <button class="grey active" data-filter="all">All</button>
+                    <button class="grey" data-filter="pending">Pending</button>
+                    <button class="grey" data-filter="done">Done</button>
+                </div>
+
+                <!-- ✅ Search -->
+                <div class="row" style="min-width: 280px">
+                    <input id="search" placeholder="Search title/description…">
+                </div>
+            </div>
+        </div>
+
+
+
+    </div>
+</body>
+
+</html>

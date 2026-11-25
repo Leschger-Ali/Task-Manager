@@ -1,0 +1,42 @@
+:root {
+    color-scheme: dark;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    /* fonts */
+    --fs-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+    --fs-h1: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
+    --fs-h2: clamp(1.35rem, 1.1rem + 1vw, 2rem);
+
+
+    /* background-colors */
+    --bg-body: hsl(226, 49%, 8%);
+    --bg-app: hsl(225, 29%, 14%);
+    --bg-add: hsl(227, 19%, 19%);
+    --bg-delete: hsl(350, 100%, 65%);
+    --bg-pending-task: hsl(51, 7%, 21%);
+    --bg-done-task: hsl(184, 30%, 18%);
+
+
+    /* text colrs */
+    --txt-color: hsl(224, 76%, 95%);
+}
+
+body {
+    padding: 24px;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial,
+        sans-serif;
+    background: var(--bg-body);
+    color: var(--txt-color);
+    padding: 2rem;
+}
+
+.muted {
+    opacity: 0.75;
+}
