@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Leschger Task Manager</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
@@ -20,8 +20,9 @@
                     </div>
                 </div>
                 <div class="row">
-                    <span class="pill" id="stats">Total: <span id="txtTotalCount">3</span> • Pending: <span id="txtPendindCount">2</span> • Done: <span id="txtDoneCount"></span>1</span>
-                    <button class="grey-button" id="btnSeed">Seed</button>
+                    <span class="pill" id="stats">Total: <span id="txtTotalCount">3</span> • Pending: <span
+                            id="txtPendindCount">2</span> • Done: <span id="txtDoneCount">1</span></span>
+                    <button class="grey-button" id="btnSeed">Add sample tasks</button>
                     <button class="grey-button" id="btnClearAll">Clear All</button>
                 </div>
             </div>
@@ -50,19 +51,20 @@
 
                 <div class="task-inputs">
                     <div class="field">
-                        <label for="taskTitle">Title (required) <span class="hidden-error">* Title must be at least 3 characters</span></label>
-                        <input id="taskTitle" type="text" placeholder="Task title... " required>
+                        <label for="taskTitle">Title (required) <span class="hidden-error">* Title must be at least 3
+                                characters</span></label>
+                        <input id="inputTaskTitle" type="text" placeholder="Task title... " required>
                     </div>
 
                     <div class="field">
                         <label for="taskDescription">Description (optional, max 300)</label>
-                        <textarea id="taskDescription" placeholder="Task description..."></textarea>
+                        <textarea id="inputTaskDescription" placeholder="Task description..."></textarea>
                     </div>
                 </div>
 
                 <footer class="add-buttons">
-                    <button id="btnAddTask" class="add-blue">Add Task</button>
                     <button id="btnReset" class="grey-button">Reset</button>
+                    <button id="btnAddTask" class="add-blue">Add Task</button>
                 </footer>
 
             </section>
@@ -74,24 +76,11 @@
                 <div class="empty-task">
                     <p class="faded">No tasks match your filter/search.</p>
                 </div>
-                <div class="task">
-                    <div class="task-info">
-                        <h2>Prepare quiz questions</h2>
-                        <p class="faded">Mix MCQ and true/false for DOM lessons.</p>
-                        <div class="pill-container">
-                            <span class="pill"># <span id="txtTaskNumber">1</span></span>
-                            <span class="pill" id="txtTaskStatus">Pending</span>
-                            <span class="pill" id="txtTaskCreation;">Created: 25.11.2026, 13:31:10</span>
-                        </div>
-                    </div>
-                    <!-- Mark Pending ↩️ -->
-                    <div class="task-buttons">
-                        <button class="grey-button" id="btnStatus">Mark Done ✅</button>
-                        <button id="btnDelete">Delete 🗑️</button>
-                    </div>
+                <div class="tasks-container">
                 </div>
 
-                
+
+
             </section>
         </main>
 
@@ -99,3 +88,5 @@
 </body>
 
 </html>
+
+

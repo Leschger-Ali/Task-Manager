@@ -23,6 +23,9 @@
     --bg-grey-button: hsl(227, 15%, 24%);
     --bg-searcg: rgba(0, 0, 0, 0.25);
     --bg-blue-button: hsl(225, 100%, 65%);
+    --bg-done-pill: hsl(185, 19%, 25%); 
+    --bg-pending-pill: hsl(50, 4%, 28%); 
+
 
 
     /* text colrs */
@@ -47,7 +50,7 @@ body {
 }
 
 .app {
-    width: 80%;
+    width: 90%;
     background-color: var(--bg-app);
     margin: 0.5rem auto;
     border: 2px solid var(--border);
@@ -120,17 +123,38 @@ body {
     border-radius: 0.65rem;
     cursor: pointer;
 }
+.pending-button {
+    background-color: var(--bg-pending-pill);
+    font-weight: bold;
+    font-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.875rem);
+    line-height: 1.2;
+    padding: 0.55em 1.05em;
+    border: 2px solid var(--bg-pending-task);
+    border-radius: 0.65rem;
+    cursor: pointer;
+}
 
-#btnDelete {
+.done-button {
+    background-color: var(--bg-done-pill);
+    font-weight: bold;
+    font-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.875rem);
+    line-height: 1.2;
+    padding: 0.55em 1.05em;
+    border: 2px solid var(--bg-done-task);
+    border-radius: 0.65rem;
+    cursor: pointer;
+}
+.btn-delete {
     background-color: var(--bg-delete);
     font-weight: bold;
-    font-size: clamp(0.875rem, 0.82rem + 0.2vw, 1rem);
+    font-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.875rem);
     line-height: 1.2;
     padding: 0.55em 1.05em;
     border: 2px solid var(--border);
     border-radius: 0.65rem;
     cursor: pointer;
 }
+
 
 .add-blue {
     background-color: var(--bg-blue-button);
@@ -177,16 +201,17 @@ body {
     padding: 0.1rem 0.4rem;
 }
 
-.yellow{
+.yellow {
     background-color: var(--bg-pending-task);
     border: 1px solid var(--border-pending);
 }
 
-.green{
+.green {
     background-color: var(--bg-done-task);
     border: 1px solid var(--border-done);
 
 }
+
 .task-inputs {
     display: flex;
     flex-direction: column;
@@ -212,10 +237,11 @@ textarea {
 
 
 .hidden-error {
-    font-size:smaller;
+    font-size: smaller;
     color: brown;
     display: none;
 }
+
 textarea {
     min-height: 92px;
     resize: vertical;
@@ -227,6 +253,11 @@ textarea {
     justify-content: end;
 
 }
+
+.filters button.active {
+  border-color: hsl(225, 100%, 65%);
+}
+
 
 .tasks-count {
     font-weight: bolder;
@@ -256,15 +287,57 @@ textarea {
     border-radius: 1rem;
 }
 
-.task-info{
+div.is-done {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 1rem;
+    background-color: var(--bg-done-task);
+    padding: 0.5rem;
+    border: 1px solid var(--border-done);
+    border-radius: 1rem;
+}
+
+.task-info {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
 
 }
-.task-buttons{
+
+.task-buttons {
     display: flex;
     gap: 0.5rem;
     align-self: start;
     align-items: center;
+}
+
+.pill-container {
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    gap: 2px;
+}
+
+.pill-container .pending-pill {
+    background-color: var(--bg-pending-pill);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    font-size: 14px;
+    outline: none;
+    padding: 0.2rem;
+}
+
+.pill-container .done-pill {
+    background-color: var(--bg-done-pill);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    font-size: 14px;
+    outline: none;
+    padding: 0.2rem;
+}
+
+.tasks-container{
+    display: flex; 
+    flex-direction: column; 
+    gap: 1rem;
 }
