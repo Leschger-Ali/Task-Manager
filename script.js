@@ -316,7 +316,11 @@ clearAllButton.addEventListener("click", () => {
   store.clear();
 
   transaction.oncomplete = () => {
-    renderTasks([]);
+    allTasks = [];
+
+    updateTaskCounts(allTasks);
+
+    renderTasks(allTasks);
   };
 
   transaction.onabort = () => {
