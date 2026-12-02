@@ -241,6 +241,9 @@ textarea {
     color: brown;
     display: none;
 }
+.hidden-error.is-visible {
+  display: inline;
+}
 
 textarea {
     min-height: 92px;

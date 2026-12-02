@@ -51,13 +51,13 @@
 
                 <div class="task-inputs">
                     <div class="field">
-                        <label for="taskTitle">Title (required) <span class="hidden-error">* Title must be at least 3
+                        <label for="taskTitle">Title (required) <span id="titleError" class="hidden-error">* Title must be at least 3
                                 characters</span></label>
                         <input id="inputTaskTitle" type="text" placeholder="Task title... " required>
                     </div>
 
                     <div class="field">
-                        <label for="taskDescription">Description (optional, max 300)</label>
+                        <label for="taskDescription">Description (optional, max 300)<span id="descriptionError" class="hidden-error"> * Description must be at most 300 characters</span></label>
                         <textarea id="inputTaskDescription" placeholder="Task description..."></textarea>
                     </div>
                 </div>
@@ -72,7 +72,7 @@
 
 
             <section class="tasks-card">
-                <div><span class="tasks-count">Tasks</span> <span id="txtTasksByStatus">0</span> shown</div>
+                <div><span id="txtTasksByStatus">Showing 0 tasks</span></div>
                 <div class="empty-task">
                     <p class="faded">No tasks match your filter/search.</p>
                 </div>
@@ -88,5 +88,3 @@
 </body>
 
 </html>
-
-

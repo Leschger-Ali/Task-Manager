@@ -26,6 +26,11 @@ const addButton = document.getElementById("btnAddTask");
 const deleteButton = document.getElementById("btnDelete");
 const changStatusButton = document.getElementById("btnStatus");
 
+const titleError = document.getElementById("titleError");
+const descriptionError = document.getElementById("descriptionError");
+
+const searchInput = document.getElementById("search");
+
 let totalTaskCount = 0;
 let pendingTaskCount = 0;
 let doneTaskCount = 0;
@@ -223,15 +228,66 @@ function loadTasks() {
   const store = transaction.objectStore("tasks");
   const tasksRequest = store.getAll();
 
-  tasksRequest.onsuccess = function () {
-    updateTaskCounts(tasksRequest.result);
-    renderTasks(tasksRequest.result);
+  tasksRequest.onsuccess = () => {
+    allTasks = tasksRequest.result;
+    updateTaskCounts(allTasks);
+    filterTasksByStatus(activeFilter);
+    applyTaskFilters();
   };
 
   tasksRequest.onerror = function () {
     console.error("Failed to load tasks:", tasksRequest.error);
   };
 }
+
+let allTasks = [];
+let activeFilter = "all";
+function filterTasksByStatus(status) {
+  activeFilter = status;
+  applyTaskFilters();
+}
+
+/* function filterTasksByStatus(status) {
+  activeFilter = status;
+
+  if (status === "all") {
+    renderTasks(allTasks);
+    return;
+  }
+
+  const filteredTasks = allTasks.filter((task) => task.status === status);
+  renderTasks(filteredTasks);
+}
+ */
+/* function filterTasksByStatus(status) {
+  activeFilter = status;
+  const transaction = db.transaction("tasks", "readonly");
+  const store = transaction.objectStore("tasks");
+  const tasksRequest = store.getAll();
+
+  tasksRequest.onsuccess = function () {
+    const filteredTasks = tasksRequest.result.filter(
+      (task) => task.status === status,
+    );
+    renderTasks(filteredTasks);
+  };
+
+  tasksRequest.onerror = function () {
+    console.error("Failed to filter tasks:", tasksRequest.error);
+  };
+} */
+
+pendingButton.addEventListener("click", () => {
+  filterTasksByStatus("pending");
+});
+
+doneButton.addEventListener("click", () => {
+  filterTasksByStatus("done");
+});
+
+allButton.addEventListener("click", () => {
+  filterTasksByStatus("all");
+});
 
 function clearAllTasks() {
   const tasksArry = document.querySelectorAll(".tasks-container .task");
@@ -243,6 +299,8 @@ function renderTasks(tasks) {
   tasks.forEach((task) => {
     createTaskCard(task);
   });
+  const count = tasks.length;
+  totalTasksInTasksContainer.textContent = `Showing ${count} ${count === 1 ? "task" : "tasks"}`;
   updateEmptyTaskMessage();
 }
 
@@ -328,6 +386,7 @@ tasksContainer.addEventListener("click", (event) => {
 
   const taskCard = button.closest(".task");
   const taskId = Number(taskCard.dataset.id);
+
   //pending-button
   if (
     button.matches(".btn-status") &&
@@ -388,17 +447,43 @@ function toggleTaskStatus(taskId) {
   };
 }
 
-/* 
+function validateTaskInputs(showErrors = true) {
+  const titleInvalid = taskTitle.value.trim().length < 3;
+  const descriptionInvalid = taskDescription.value.length > 300;
 
-function refreshTaskNumbers(container) {
-  const tasks = container.querySelectorAll('.task');
-  tasks.forEach((task, index) => {
-    const badge = task.querySelector('.task-number');
-    if (badge) {
-      badge.textContent = `#${index + 1}`;
-    }
-  });
+  titleError.classList.toggle("is-visible", showErrors && titleInvalid);
+  descriptionError.classList.toggle(
+    "is-visible",
+    showErrors && descriptionInvalid,
+  );
+
+  const isValid = !titleInvalid && !descriptionInvalid;
+  addButton.disabled = !isValid;
+
+  return isValid;
 }
 
+taskTitle.addEventListener("input", () => validateTaskInputs());
+taskDescription.addEventListener("input", () => validateTaskInputs());
 
- */
+validateTaskInputs(false);
+
+function applyTaskFilters() {
+  const query = searchInput.value.trim().toLowerCase();
+
+  const visibleTasks = allTasks.filter((task) => {
+    const matchesStatus =
+      activeFilter === "all" || task.status === activeFilter;
+
+    const title = task.title.toLowerCase();
+    const description = (task.description ?? "").toLowerCase();
+
+    const matchesSearch = title.includes(query) || description.includes(query);
+
+    return matchesStatus && matchesSearch;
+  });
+
+  renderTasks(visibleTasks);
+}
+
+searchInput.addEventListener("input", applyTaskFilters);
